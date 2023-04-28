@@ -122,12 +122,14 @@ HASURA_HOST=127.0.0.1
 HASURA_POSTGRES_HOST=db
 INDEXER_THREADS_COUNT=2
 INDEXER_REQUEST_TIMEOUT=20
-STARKNET_RPS=3
 INDEXER_CLASS_INTERFACES_DIR=../../build/interfaces
 INDEXER_BRIDGED_TOKENS_FILE=../../build/bridged_tokens/goerli2.json
 INDEXER_CACHE_DIR=/home/artem/.goerli2-starknet
-STARKNET_FEEDER_GATEWAY=https://alpha4-2.starknet.io/feeder_gateway
-STARKNET_GATEWAY=https://alpha4-2.starknet.io/gateway
+STARKNET_SEQUENCER_FEEDER_GATEWAY=https://alpha4-2.starknet.io/feeder_gateway
+STARKNET_SEQUENCER_GATEWAY=https://alpha4-2.starknet.io/gateway
+STARKNET_SEQUENCER_RPS=3
+STARKNET_NODE_URL=<URL_HERE>
+STARKNET_NODE_RPS=5
 ```
 
 To build with docker compose clone repository and run `docker-compose`
