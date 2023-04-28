@@ -13,12 +13,16 @@ The indexer may be configurable in section `indexer` in config.
 ```yaml
 indexer:
   name: ${INDEXER_NAME:-dipdup_starknet_indexer}
-  feeder_gateway: ${STARKNET_FEEDER_GATEWAY:-https://alpha-mainnet.starknet.io/feeder_gateway}
-  gateway: ${STARKNET_GATEWAY:-https://alpha-mainnet.starknet.io/gateway}
+  sequencer:
+    feeder_gateway: ${STARKNET_SEQUENCER_FEEDER_GATEWAY:-https://alpha-mainnet.starknet.io/feeder_gateway}
+    gateway: ${STARKNET_SEQUENCER_GATEWAY:-https://alpha-mainnet.starknet.io/gateway}
+    requests_per_second: ${STARKNET_SEQUENCER_RPS:-2}
+  node:
+    url: ${STARKNET_NODE_URL}
+    requests_per_second: ${STARKNET_NODE_RPS:-5}
   threads_count: ${INDEXER_THREADS_COUNT:-10}
   start_level: ${INDEXER_START_LEVEL:-0}
   timeout: ${INDEXER_REQUEST_TIMEOUT:-10}
-  requests_per_second: ${STARKNET_RPS:-2}
   class_interfaces_dir: ${INDEXER_CLASS_INTERFACES_DIR:-./interfaces/}
   bridged_tokens_file: ${INDEXER_BRIDGED_TOKENS_FILE:-mainnet.json}
   cache_dir: ${INDEXER_CACHE_DIR:-/etc/starknet}
@@ -27,12 +31,14 @@ indexer:
 | Config field        | Environment variable    | Default value           | Description |
 |---------------------|-------------------------|-------------------------|-------------|
 | name                | INDEXER_NAME            | dipdup_starknet_indexer | Name of indexer module. Using in `State` model |
-| feeder_gateway      | STARKNET_FEEDER_GATEWAY | https://alpha-mainnet.starknet.io/feeder_gateway | Sequencer feeder gateway URL |
-| gateway             | STARKNET_GATEWAY        | https://alpha-mainnet.starknet.io/gateway | Sequencer gateway URL |
+| sequencer.feeder_gateway      | STARKNET_SEQUENCER_FEEDER_GATEWAY | https://alpha-mainnet.starknet.io/feeder_gateway | Sequencer feeder gateway URL |
+| sequencer.gateway             | STARKNET_SEQUENCER_GATEWAY        | https://alpha-mainnet.starknet.io/gateway | Sequencer gateway URL |
+| sequencer.requests_per_second | STARKNET_SEQUENCER_RPS            | 2  | Count requests per second which allowed by sequener node |
+| node.url             | STARKNET_NODE_URL        | | Base URL to node RPC. If object `node` is empty all requests route to sequencer node |
+| node.requests_per_second | STARKNET_NODE_RPS            | 5  | Count requests per second which allowed by sequener node |
 | threads_count       | INDEXER_THREADS_COUNT   | 10 | Count of indexer threads which receives data from sequencer |
 | start_level         | INDEXER_START_LEVEL     | 0  | Level from which indexer starts to receive data. Used for debugging only |
 | timeout             | INDEXER_REQUEST_TIMEOUT | 10 | Timeout in seconds for receiving data from node |
-| requests_per_second | STARKNET_RPS            | 2  | Count requests per second which allowed by node |
 | class_interfaces_dir| INDEXER_CLASS_INTERFACES_DIR |./interfaces/| Directory contained description of contract interfaces (e.g.`ERC20`)|
 | bridged_tokens_file | INDEXER_BRIDGED_TOKENS_FILE |mainnet.json| Path to file containes bridged tokens of starknet |
 | cache_dir           | INDEXER_CACHE_DIR |/etc/starknet| Directory which used for caching node responses. Uses only for debugging. |
